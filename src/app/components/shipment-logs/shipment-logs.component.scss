@@ -1,0 +1,59 @@
+.shipment-logs-container {
+  padding: 24px;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  box-sizing: border-box;
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 24px;
+
+  h2 {
+    margin: 0;
+    font-size: 24px;
+    font-weight: 500;
+  }
+
+  .search-field {
+    width: 300px;
+  }
+}
+
+.table-container {
+  flex: 1;
+  overflow: auto;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.shipment-table {
+  width: 100%;
+  overflow: visible;
+}
+
+mat-paginator {
+  flex-shrink: 0;
+}
+
+.mat-mdc-row:hover {
+  background-color: #f5f5f5;
+  cursor: pointer;
+}
+
+@media (max-width: 768px) {
+  .header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+
+    .search-field {
+      width: 100%;
+    }
+  }
+}
