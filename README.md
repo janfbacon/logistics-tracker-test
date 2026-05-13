@@ -1,59 +1,89 @@
-# LogisticsTrackerTest
+# Logistics Tracker
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 21.1.4.
+Angular single-page app for exploring a **logistics dashboard**: mock shipments, vehicle positions on a map, and shipment activity logs. Authentication and data are **in-memory mocks** for local development and demos.
 
-## Development server
+## Features
 
-To start a local development server, run:
+- **Dashboard** with summary stats (vehicles, shipments in transit) using Angular Material.
+- **Map** (Leaflet) for vehicle / route visualization driven by mock GPS data.
+- **Shipment logs** tied to mock shipment records.
+- **Role-aware routing**: admin-style access to `/dashboard`; drivers can use `/driver` (same dashboard component, guarded for driver role only).
+
+## Tech stack
+
+- [Angular](https://angular.dev/) 21 (standalone components, application builder)
+- [Angular Material](https://material.angular.io/) & CDK
+- [Leaflet](https://leafletjs.com/) for maps
+- [Vitest](https://vitest.dev/) via `ng test`
+- TypeScript 5.9, SCSS
+
+## Prerequisites
+
+- **Node.js** (LTS recommended; match your team’s policy)
+- **npm** — this repo declares `packageManager` `npm@10.9.2` in `package.json`
+
+## Getting started
+
+Install dependencies:
 
 ```bash
-ng serve
+npm install
 ```
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+Start the dev server:
+
+```bash
+npm start
+```
+
+Open [http://localhost:4200/](http://localhost:4200/). The app redirects `/` to `/dashboard`; unauthenticated users are sent to `/login`.
+
+## Demo accounts (mock)
+
+| Username | Password  | Role   | Notes                          |
+|----------|-----------|--------|--------------------------------|
+| `driver1` | `driver123` | driver | Can open `/driver` after login |
+| `driver2` | `driver123` | driver | Same as above                  |
+| `admin`   | `admin123`  | admin  | Full dashboard access          |
+
+Session state is held in memory only; refresh clears login.
+
+## Routes
+
+| Path        | Guard        | Description                          |
+|-------------|--------------|--------------------------------------|
+| `/login`    | —            | Sign-in                              |
+| `/dashboard`| `authGuard`  | Dashboard (any authenticated user)   |
+| `/driver`   | `driverGuard`| Dashboard for **driver** role only   |
+
+Unknown paths redirect to `/dashboard`.
+
+## NPM scripts
+
+| Script        | Command        | Description                    |
+|---------------|----------------|--------------------------------|
+| `npm start`   | `ng serve`     | Dev server (default port 4200) |
+| `npm run build` | `ng build`   | Production build → `dist/`     |
+| `npm run watch` | `ng build --watch --configuration development` | Incremental dev build |
+| `npm test`    | `ng test`      | Unit tests (Vitest)            |
 
 ## Code scaffolding
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+Generate a new component (and other artifacts) with the Angular CLI:
 
 ```bash
-ng generate component component-name
+ng generate component path/component-name
 ```
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+For all schematics:
 
 ```bash
 ng generate --help
 ```
 
-## Building
+See the [Angular CLI documentation](https://angular.dev/tools/cli) for details.
 
-To build the project run:
+## Additional resources
 
-```bash
-ng build
-```
-
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
-
-## Running unit tests
-
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
-
-```bash
-ng test
-```
-
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+- [Angular documentation](https://angular.dev/)
+- [Angular CLI overview](https://angular.dev/tools/cli)
